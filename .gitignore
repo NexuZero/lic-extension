@@ -1,0 +1,10 @@
+.DS_Store
+Thumbs.db
+
+*.log
+*.tmp
+*.csv
+
+node_modules/
+dist/
+build/

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>LinkedIn Intelligence Collector</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="popup-shell">
+      <header class="popup-header">
+        <div>
+          <p class="eyebrow">LIC</p>
+          <h1>LinkedIn Intelligence Collector</h1>
+        </div>
+        <div id="status" class="status idle"><span></span>Idle</div>
+      </header>
+
+      <section class="stats-grid" aria-label="Collection statistics">
+        <article>
+          <span id="profiles">0</span>
+          <p>Profiles</p>
+        </article>
+        <article>
+          <span id="companies">0</span>
+          <p>Companies</p>
+        </article>
+        <article>
+          <span id="jobs">0</span>
+          <p>Jobs</p>
+        </article>
+        <article>
+          <span id="posts">0</span>
+          <p>Posts</p>
+        </article>
+        <article>
+          <span id="emails">0</span>
+          <p>Emails</p>
+        </article>
+      </section>
+
+      <section class="controls" aria-label="Collection controls">
+        <button id="start" class="primary">Start Collection</button>
+        <button id="stop">Stop Collection</button>
+        <button id="pause">Pause</button>
+        <button id="resume">Resume</button>
+      </section>
+
+      <section class="actions">
+        <label class="search-box">
+          <span>Search</span>
+          <input id="search" placeholder="Name, company, title, tag" />
+        </label>
+        <div class="button-row">
+          <button id="dashboard">Dashboard</button>
+          <button id="export">Export CSV</button>
+        </div>
+      </section>
+
+      <p id="diagnostics" class="diagnostics">Open a LinkedIn page, then start collection.</p>
+      <section id="results" class="results" aria-live="polite"></section>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>LIC Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="dashboard-body">
+    <main class="dashboard-shell">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">Dashboard</p>
+          <h1>LinkedIn Intelligence Collector</h1>
+          <p>Local records, search, notes, tags, and export.</p>
+        </div>
+        <div class="table-actions">
+          <button id="exportCsv">Export CSV</button>
+          <button id="resetDb" class="danger">Reset Database</button>
+        </div>
+      </header>
+
+      <section id="kpis" class="kpi-grid" aria-label="Dashboard KPIs"></section>
+
+      <section class="panel diagnostics-panel">
+        <h2>Capture Diagnostics</h2>
+        <p id="diagnosticsText">No capture diagnostics yet.</p>
+      </section>
+
+      <section class="dashboard-grid" aria-label="Charts">
+        <article class="chart">
+          <h2>Profiles by Month</h2>
+          <div id="profilesByMonth"></div>
+        </article>
+        <article class="chart">
+          <h2>Companies by Industry</h2>
+          <div id="companiesByIndustry"></div>
+        </article>
+        <article class="chart">
+          <h2>Jobs by Location</h2>
+          <div id="jobsByLocation"></div>
+        </article>
+        <article class="chart">
+          <h2>Collection Activity Trend</h2>
+          <div id="activityTrend"></div>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="toolbar">
+          <div class="field">
+            <label for="searchInput">Search</label>
+            <input id="searchInput" placeholder="Search name, company, headline, job, website, or tag" />
+          </div>
+          <div class="field compact">
+            <label for="typeFilter">Type</label>
+            <select id="typeFilter">
+              <option value="all">All records</option>
+              <option value="contacts">Profiles</option>
+              <option value="companies">Companies</option>
+              <option value="jobs">Jobs</option>
+              <option value="posts">Posts</option>
+              <option value="emails">Emails</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Name</th>
+                <th>Context</th>
+                <th>Source</th>
+                <th>Tags</th>
+                <th>Notes</th>
+                <th>Collected</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="recordsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <aside id="editor" class="record-editor" aria-live="polite">
+        <div class="editor-header">
+          <div>
+            <h3 id="editorTitle">Edit Record</h3>
+            <p id="editorSubtitle"></p>
+          </div>
+          <button id="closeEditor" aria-label="Close editor">Close</button>
+        </div>
+        <div class="field">
+          <label for="tagsInput">Tags</label>
+          <input id="tagsInput" placeholder="Recruiter, Follow-Up, Priority" />
+        </div>
+        <div class="field">
+          <label for="notesInput">Notes</label>
+          <textarea id="notesInput" placeholder="Add follow-up notes"></textarea>
+        </div>
+        <div class="table-actions">
+          <button id="deleteRecord" class="danger">Delete</button>
+          <button id="saveRecord" class="primary">Save</button>
+        </div>
+      </aside>
+    </main>
+
+    <script src="dashboard.js"></script>
+  </body>
+</html>
